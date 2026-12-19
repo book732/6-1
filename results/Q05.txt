@@ -1,0 +1,18 @@
+Q05  |  6월 5일 결제 완료 주문을 고객 이름과 함께 확인한다.
+
+-- Q05. Show the customer behind each paid order on June 5.
+SELECT _o.order_id, _c.name AS customer_name, _o.ordered_at
+FROM cafe_order AS _o
+INNER JOIN customer AS _c ON _c.customer_id = _o.customer_id
+WHERE _o.status = 'PAID'
+  AND _o.ordered_at >= '2026-06-05 00:00:00'
+  AND _o.ordered_at <  '2026-06-06 00:00:00'
+ORDER BY _o.ordered_at, _o.order_id;
+
+실행 결과  ·  4행
+order_id | customer_name | ordered_at
+---------+---------------+--------------------
+    1017 | 최도현        | 2026-06-05 09:15:00
+    1018 | 강다은        | 2026-06-05 11:45:00
+    1019 | 김하늘        | 2026-06-05 13:00:00
+    1020 | 윤민준        | 2026-06-05 17:35:00

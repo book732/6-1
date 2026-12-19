@@ -1,0 +1,16 @@
+Q06  |  1001번 주문의 당시 단가와 현재 가격을 비교하고 품목별 결제액을 구한다.
+
+-- Q06. Rebuild order 1001 at its original prices and show today's menu prices alongside.
+SELECT _m.name AS menu_name, _i.quantity, _i.unit_price_won,
+       _m.price_won AS current_price_won,
+       _i.quantity * _i.unit_price_won AS line_total_won
+FROM order_item AS _i
+INNER JOIN menu_item AS _m ON _m.menu_id = _i.menu_id
+WHERE _i.order_id = 1001
+ORDER BY _i.menu_id;
+
+실행 결과  ·  2행
+menu_name | quantity | unit_price_won | current_price_won | line_total_won
+----------+----------+----------------+-------------------+---------------
+카페라떼  |        2 |           4500 |              4800 |           9000
+크루아상  |        1 |           3900 |              3900 |           3900

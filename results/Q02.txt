@@ -1,0 +1,15 @@
+Q02  |  판매 여부와 함께 이름에 ‘라떼’가 들어가는 메뉴를 조회한다.
+
+-- Q02. Find all latte items, including those currently unavailable.
+SELECT name, category, price_won, is_available
+FROM menu_item
+WHERE name LIKE '%라떼%'
+ORDER BY name, menu_id;
+
+실행 결과  ·  4행
+name       | category | price_won | is_available
+-----------+----------+-----------+-------------
+딸기라떼   | 논커피   |      5900 |            0
+말차라떼   | 논커피   |      5500 |            1
+바닐라라떼 | 커피     |      5300 |            1
+카페라떼   | 커피     |      4800 |            1

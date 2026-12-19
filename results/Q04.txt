@@ -1,0 +1,16 @@
+Q04  |  1번 고객의 최근 주문 3건을 확인한다.
+
+-- Q04. Get the three most recent orders for customer 1 using idx_order_customer_recent.
+-- SQLite: LIMIT caps the result after ordering.
+SELECT order_id, ordered_at, status
+FROM cafe_order
+WHERE customer_id = 1
+ORDER BY ordered_at DESC, order_id DESC
+LIMIT 3;
+
+실행 결과  ·  3행
+order_id | ordered_at          | status
+---------+---------------------+-------
+    1022 | 2026-06-06 10:05:00 | PAID
+    1019 | 2026-06-05 13:00:00 | PAID
+    1013 | 2026-06-04 08:30:00 | PAID

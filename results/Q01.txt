@@ -1,0 +1,18 @@
+Q01  |  판매 중인 5,000원 이하 메뉴를 낮은 가격부터 조회한다.
+
+-- Q01. List available items priced at 5,000 won or less, cheapest first.
+SELECT menu_id, name, price_won
+FROM menu_item
+WHERE is_available = 1 AND price_won <= 5000
+ORDER BY price_won, menu_id;
+
+실행 결과  ·  7행
+menu_id | name       | price_won
+--------+------------+----------
+      9 | 소금빵     |      3200
+      1 | 아메리카노 |      3800
+     10 | 크루아상   |      3900
+      7 | 얼그레이   |      4200
+      4 | 콜드브루   |      4500
+      2 | 카페라떼   |      4800
+      8 | 밀크티     |      5000

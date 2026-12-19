@@ -1,0 +1,21 @@
+Q10  |  결제 완료 수량이 많은 메뉴 5개를 구한다. 동률이면 메뉴 번호가 작은 순으로 정렬한다.
+
+-- Q10. Rank the five best-selling items by paid units, breaking ties by menu ID.
+-- SQLite: LIMIT returns the first five rows of the ranking.
+SELECT _m.menu_id, _m.name, SUM(_i.quantity) AS units_sold
+FROM menu_item AS _m
+INNER JOIN order_item AS _i ON _i.menu_id = _m.menu_id
+INNER JOIN cafe_order AS _o ON _o.order_id = _i.order_id
+WHERE _o.status = 'PAID'
+GROUP BY _m.menu_id, _m.name
+ORDER BY units_sold DESC, _m.menu_id
+LIMIT 5;
+
+실행 결과  ·  5행
+menu_id | name       | units_sold
+--------+------------+-----------
+      9 | 소금빵     |         11
+      1 | 아메리카노 |         10
+      2 | 카페라떼   |          7
+     10 | 크루아상   |          6
+      4 | 콜드브루   |          4

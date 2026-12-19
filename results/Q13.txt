@@ -1,0 +1,17 @@
+Q13  |  판매 중인 메뉴 중 해당 메뉴들의 평균 가격보다 비싼 메뉴를 찾는다.
+
+-- Q13. Find available items priced above the average of all available items.
+SELECT menu_id, name, price_won
+FROM menu_item
+WHERE is_available = 1
+  AND price_won > (SELECT AVG(price_won) FROM menu_item WHERE is_available = 1)
+ORDER BY price_won DESC, menu_id;
+
+실행 결과  ·  5행
+menu_id | name       | price_won
+--------+------------+----------
+      5 | 말차라떼   |      5500
+      3 | 바닐라라떼 |      5300
+      6 | 레몬에이드 |      5200
+      8 | 밀크티     |      5000
+      2 | 카페라떼   |      4800

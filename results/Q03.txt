@@ -1,0 +1,15 @@
+Q03  |  2026년 6월 취소 주문을 최근 순으로 확인한다.
+
+-- Q03. Find cancelled orders during June 2026, newest first.
+SELECT order_id, customer_id, ordered_at
+FROM cafe_order
+WHERE status = 'CANCELLED'
+  AND ordered_at >= '2026-06-01 00:00:00'
+  AND ordered_at <  '2026-07-01 00:00:00'
+ORDER BY ordered_at DESC, order_id DESC;
+
+실행 결과  ·  2행
+order_id | customer_id | ordered_at
+---------+-------------+--------------------
+    1015 |           6 | 2026-06-04 12:10:00
+    1007 |          10 | 2026-06-02 14:30:00

@@ -1,0 +1,14 @@
+Q07  |  LEFT JOIN으로 주문 이력이 한 번도 없는 고객을 찾는다.
+
+-- Q07. Find customers with no orders of any status using a left join.
+SELECT _c.customer_id, _c.name
+FROM customer AS _c
+LEFT JOIN cafe_order AS _o ON _o.customer_id = _c.customer_id
+WHERE _o.order_id IS NULL
+ORDER BY _c.customer_id;
+
+실행 결과  ·  2행
+customer_id | name
+------------+-------
+         11 | 배지안
+         12 | 신예린

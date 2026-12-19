@@ -1,0 +1,17 @@
+Q12  |  NOT EXISTS로 주문 이력이 한 번도 없는 고객을 찾아 Q07과 비교한다.
+
+-- Q12. Repeat Q07 with NOT EXISTS to compare both ways of finding customers without orders.
+SELECT _c.customer_id, _c.name
+FROM customer AS _c
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM cafe_order AS _o
+    WHERE _o.customer_id = _c.customer_id
+)
+ORDER BY _c.customer_id;
+
+실행 결과  ·  2행
+customer_id | name
+------------+-------
+         11 | 배지안
+         12 | 신예린

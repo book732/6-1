@@ -1,0 +1,15 @@
+Q15  |  주문 이력이 없는 판매 중단 메뉴인 딸기라떼를 삭제하고 삭제된 행을 확인한다.
+
+-- Q15. Delete only the unavailable strawberry latte if no order references it.
+-- SQLite: RETURNING reports the deleted row.
+DELETE FROM menu_item
+WHERE menu_id = 12 AND is_available = 0
+  AND NOT EXISTS (SELECT 1 FROM order_item WHERE menu_id = menu_item.menu_id)
+RETURNING menu_id, name, is_available;
+
+실행 결과  ·  1행
+menu_id | name     | is_available
+--------+----------+-------------
+     12 | 딸기라떼 |            0
+
+위 결과는 RETURNING이 출력한 변경 행이다. Q15 다음의 ROLLBACK으로 두 변경을 모두 되돌렸다.

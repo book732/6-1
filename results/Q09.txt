@@ -1,0 +1,21 @@
+Q09  |  날짜별 결제 완료 주문 수와 매출을 계산한다.
+
+-- Q09. Measure daily revenue and distinct paid orders, counting each receipt once.
+-- SQLite: date() extracts the local calendar day from the stored timestamp.
+SELECT date(_o.ordered_at) AS sales_day, COUNT(DISTINCT _o.order_id) AS paid_orders,
+       SUM(_i.quantity * _i.unit_price_won) AS revenue_won
+FROM cafe_order AS _o
+INNER JOIN order_item AS _i ON _i.order_id = _o.order_id
+WHERE _o.status = 'PAID'
+GROUP BY date(_o.ordered_at)
+ORDER BY sales_day;
+
+실행 결과  ·  6행
+sales_day  | paid_orders | revenue_won
+-----------+-------------+------------
+2026-06-01 |           4 |       42600
+2026-06-02 |           3 |       32200
+2026-06-03 |           4 |       49400
+2026-06-04 |           3 |       36900
+2026-06-05 |           4 |       56400
+2026-06-06 |           2 |       19500

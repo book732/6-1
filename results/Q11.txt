@@ -1,0 +1,27 @@
+Q11  |  두 번 이상 결제한 고객의 주문 한 건당 평균 결제액을 계산한다.
+
+-- Q11. Average whole receipt totals for customers with at least two paid orders.
+SELECT _c.customer_id, _c.name, COUNT(*) AS paid_orders,
+       ROUND(AVG(_receipt.total_won), 2) AS avg_order_won
+FROM customer AS _c
+INNER JOIN (
+    SELECT _o.customer_id, _o.order_id, SUM(_i.quantity * _i.unit_price_won) AS total_won
+    FROM cafe_order AS _o
+    INNER JOIN order_item AS _i ON _i.order_id = _o.order_id
+    WHERE _o.status = 'PAID'
+    GROUP BY _o.customer_id, _o.order_id
+) AS _receipt ON _receipt.customer_id = _c.customer_id
+GROUP BY _c.customer_id, _c.name
+HAVING COUNT(*) >= 2
+ORDER BY avg_order_won DESC, _c.customer_id;
+
+실행 결과  ·  7행
+customer_id | name   | paid_orders | avg_order_won
+------------+--------+-------------+--------------
+          8 | 강다은 |           2 |       13900.0
+          7 | 윤민준 |           2 |       13300.0
+          3 | 박서윤 |           2 |       12500.0
+          1 | 김하늘 |           5 |       12100.0
+          5 | 정유진 |           2 |       11050.0
+          2 | 이지호 |           3 |      10566.67
+          4 | 최도현 |           2 |        8350.0

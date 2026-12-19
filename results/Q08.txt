@@ -1,0 +1,18 @@
+Q08  |  대기 주문의 고객과 준비할 메뉴 수량을 접수 순으로 조회한다.
+
+-- Q08. List each pending order's customer, items and quantities in queue order.
+SELECT _o.order_id, _c.name AS customer_name, _m.name AS menu_name, _i.quantity
+FROM cafe_order AS _o
+INNER JOIN customer AS _c ON _c.customer_id = _o.customer_id
+INNER JOIN order_item AS _i ON _i.order_id = _o.order_id
+INNER JOIN menu_item AS _m ON _m.menu_id = _i.menu_id
+WHERE _o.status = 'PENDING'
+ORDER BY _o.ordered_at, _o.order_id, _i.menu_id;
+
+실행 결과  ·  4행
+order_id | customer_name | menu_name  | quantity
+---------+---------------+------------+---------
+    1023 | 박서윤        | 바닐라라떼 |        1
+    1023 | 박서윤        | 소금빵     |        2
+    1024 | 오시우        | 말차라떼   |        1
+    1024 | 오시우        | 레몬에이드 |        1
